@@ -7,5 +7,5 @@ data.json
 .DS_Store
 screenshots/*
 !screenshots/demo-add.png
-screenshots/demo-jar.png
-screenshots/demo-slip.png
+!screenshots/demo-jar.png
+!screenshots/demo-slip.png
