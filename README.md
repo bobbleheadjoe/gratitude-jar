@@ -56,7 +56,7 @@ Gratitude Jar writes entries exactly where [LifeHQ](https://lifehq.practicalpkm.
 
 ## Good to know
 
-- Works in light and dark themes and picks up your theme's accent colour (the cloth on the jar) and its colour palette (the slips).
+- Works in light and dark themes and picks up your theme's accent color (the cloth on the jar) and its color palette (the slips).
 - If your system is set to reduce motion, the jar doesn't shake and the slip simply appears.
 - Everything stays in your vault. The plugin never sends anything anywhere.
 
