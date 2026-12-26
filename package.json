@@ -1,6 +1,6 @@
 {
 	"name": "gratitude-jar",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "A gratitude jar for Obsidian: drop in what you're grateful for, then shake the jar and pull out a moment to remember.",
 	"main": "main.js",
 	"scripts": {
