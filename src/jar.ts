@@ -94,7 +94,7 @@ export function slipsToDraw(n: number, capacity = slots().length): number {
 }
 
 function el<K extends keyof SVGElementTagNameMap>(parent: Element, tag: K, attrs: Record<string, string | number>, cls?: string): SVGElementTagNameMap[K] {
-	const e = document.createElementNS(NS, tag);
+	const e = parent.ownerDocument.createElementNS(NS, tag);
 	for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
 	if (cls) e.setAttribute("class", cls);
 	parent.appendChild(e);
@@ -174,7 +174,7 @@ function sparkle(parent: Element, x: number, y: number, r: number, i: number): v
 
 /** Draws the empty jar; fill it with setSlips. */
 export function drawJar(parent: HTMLElement, uid: string): JarParts {
-	const svg = document.createElementNS(NS, "svg");
+	const svg = parent.ownerDocument.createElementNS(NS, "svg");
 	svg.setAttribute("viewBox", `0 0 ${VIEW_W} ${VIEW_H}`);
 	svg.setAttribute("class", "gj-jar-svg");
 	svg.setAttribute("aria-hidden", "true");

@@ -1,6 +1,8 @@
-import { App, TFile, moment } from "obsidian";
+import { App, TFile } from "obsidian";
+import { moment } from "./moment";
+import type { Moment } from "./moment";
 
-export type Moment = ReturnType<typeof moment>;
+export type { Moment };
 
 export interface DailyConfig {
 	folder: string;
@@ -18,6 +20,20 @@ function normFolder(folder: string): string {
 	return folder.trim().replace(/^\/+|\/+$/g, "");
 }
 
+/** The parts of Obsidian this plugin reads that aren't in its public types. All optional, so a change there can't break it. */
+interface DailyOptions {
+	enabled?: boolean;
+	folder?: string;
+	format?: string;
+	template?: string;
+}
+interface InternalApp extends App {
+	plugins?: { getPlugin?: (id: string) => { settings?: { daily?: DailyOptions } } | null | undefined };
+	internalPlugins?: {
+		getPluginById?: (id: string) => { enabled?: boolean; instance?: { options?: DailyOptions } } | null | undefined;
+	};
+}
+
 function plausible(m: Moment): boolean {
 	return m.isValid() && m.year() >= MIN_YEAR && m.year() <= moment().year() + 1;
 }
@@ -28,8 +44,7 @@ function plausible(m: Moment): boolean {
  * dates.ts and extended with the template and the fallback).
  */
 export function getDailyConfig(app: App): DailyConfig {
-	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	const anyApp = app as any;
+	const anyApp = app as InternalApp;
 	const periodic = anyApp.plugins?.getPlugin?.("periodic-notes");
 	const pd = periodic?.settings?.daily;
 	if (periodic && pd && pd.enabled !== false) {
@@ -113,9 +128,9 @@ export function renderTemplate(tpl: string, day: Moment, format: string, title: 
 		.replace(/{{\s*date\s*}}/gi, name)
 		.replace(/{{\s*time\s*}}/gi, now.format("HH:mm"))
 		.replace(/{{\s*title\s*}}/gi, title)
-		.replace(/{{\s*(date|time)\s*(([+-]\d+)([yqmwdhs]))?\s*(:.+?)?}}/gi, (_m, _kind, calc, delta, unit, fmt) => {
+		.replace(/{{\s*(date|time)\s*(([+-]\d+)([yqmwdhs]))?\s*(:.+?)?}}/gi, (_m: string, _kind: string, calc?: string, delta?: string, unit?: string, fmt?: string) => {
 			const d = day.clone().set({ hour: now.get("hour"), minute: now.get("minute"), second: now.get("second") });
-			if (calc) d.add(parseInt(delta, 10), unit);
+			if (calc && delta && unit) d.add(parseInt(delta, 10), unit);
 			return fmt ? d.format(fmt.substring(1).trim()) : d.format(format);
 		})
 		.replace(/{{\s*yesterday\s*}}/gi, day.clone().subtract(1, "day").format(format))

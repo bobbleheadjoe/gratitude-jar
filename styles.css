@@ -201,7 +201,7 @@ body {
 	grid-template-columns: auto minmax(300px, 420px);
 	justify-content: center;
 	align-items: center;
-	column-gap: clamp(28px, 6cqw, 72px);
+	gap: 0 clamp(28px, 6cqw, 72px);
 	min-height: 100%;
 	box-sizing: border-box;
 	padding: 24px 32px;
@@ -257,8 +257,7 @@ body {
 		grid-template-rows: auto auto;
 		align-items: center;
 		align-content: center;
-		column-gap: 24px;
-		row-gap: 14px;
+		gap: 14px 24px;
 		padding: 20px 24px;
 	}
 	.gj-jar-box { height: clamp(190px, calc(100cqh - 300px), 300px); }
@@ -390,6 +389,8 @@ body {
 	font-size: var(--font-text-size);
 	line-height: 1.5;
 }
+/* While its text is measured the box takes its natural height, whatever height it was given before. */
+.gj-add-input.gj-add-measuring { height: auto !important; }
 .gj-add-input.is-empty-nudge { animation: gj-nudge 0.35s; }
 @keyframes gj-nudge {
 	20%, 60% { transform: translateX(-5px); }

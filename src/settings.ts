@@ -1,4 +1,5 @@
-import { App, PluginSettingTab, Setting, moment } from "obsidian";
+import { App, PluginSettingTab, Setting } from "obsidian";
+import { moment } from "./moment";
 import type GratitudeJarPlugin from "../main";
 import { DEFAULT_SETTINGS, effective, findTemplate } from "./daily";
 import { dailyPath, getDailyConfig } from "./dates";

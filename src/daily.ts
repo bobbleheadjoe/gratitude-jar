@@ -1,4 +1,5 @@
-import { App, TFile, TFolder, moment, normalizePath } from "obsidian";
+import { App, TFile, TFolder, normalizePath } from "obsidian";
+import { moment } from "./moment";
 import { DailyConfig, Moment, dailyPath, getDailyConfig, renderTemplate } from "./dates";
 import { formatEntry, insertIntoSection, normalizeTag } from "./text";
 

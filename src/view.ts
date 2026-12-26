@@ -2,6 +2,7 @@ import { Component, ItemView, WorkspaceLeaf, setIcon } from "obsidian";
 import type GratitudeJarPlugin from "../main";
 import { Entry } from "./entries";
 import { JarParts, drawJar, setSlips, slipsToDraw } from "./jar";
+import { moment } from "./moment";
 import { fly, reducedMotion, renderCard, sleep } from "./slip";
 import { countLabel } from "./text";
 
@@ -101,7 +102,7 @@ export class JarView extends ItemView {
 		this.countEl.setText(n ? countLabel(n) : "Empty, for now");
 		if (n) {
 			const firstDay = entries[0].day;
-			const today = window.moment().startOf("day");
+			const today = moment().startOf("day");
 			this.sinceEl.setText(firstDay.clone().startOf("day").isSame(today) ? "starting today" : `since ${firstDay.format("MMMM D, YYYY")}`);
 		} else this.sinceEl.setText("");
 		this.jarBox.setAttr("aria-label", n ? `Shake the jar (${countLabel(n)})` : "Shake the jar (it's empty)");
