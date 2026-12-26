@@ -1,4 +1,5 @@
-import { App, PluginSettingTab, Setting } from "obsidian";
+import { App, PluginSettingTab } from "obsidian";
+import type { Setting, SettingDefinitionItem } from "obsidian";
 import { moment } from "./moment";
 import type GratitudeJarPlugin from "../main";
 import { DEFAULT_SETTINGS, effective, findTemplate } from "./daily";
@@ -9,41 +10,63 @@ export class JarSettingTab extends PluginSettingTab {
 		super(app, plugin);
 	}
 
-	display(): void {
-		const c = this.containerEl;
-		c.empty();
-		const where = new Setting(c).setName("Where your slips go").setHeading();
-		where.descEl.empty();
-		const info = c.createDiv({ cls: "gj-settings-where" });
-		this.describe(info);
+	/** The box under the heading that says where today's slips go. Set when its row is drawn. */
+	private info: HTMLElement | null = null;
 
-		new Setting(c)
-			.setName("Heading")
-			.setDesc("New entries go at the end of this section of today's daily note. If the note doesn't have it, it's added at the end.")
-			.addText((t) =>
-				t
-					.setPlaceholder(DEFAULT_SETTINGS.heading)
-					.setValue(this.plugin.settings.heading)
-					.onChange(async (v) => {
-						this.plugin.settings.heading = v;
-						await this.plugin.saveSettings();
-						this.describe(info);
-					}),
-			);
-
-		new Setting(c)
-			.setName("Tag")
-			.setDesc("Added to every entry. Anything tagged with it, or with a tag under it (like #journal/gratitude/family), is a slip in the jar.")
-			.addText((t) =>
-				t
-					.setPlaceholder(DEFAULT_SETTINGS.tag)
-					.setValue(this.plugin.settings.tag)
-					.onChange(async (v) => {
-						this.plugin.settings.tag = v;
-						await this.plugin.saveSettings(true);
-						this.describe(info);
-					}),
-			);
+	getSettingDefinitions(): SettingDefinitionItem[] {
+		const describe = () => {
+			if (this.info) this.describe(this.info);
+		};
+		return [
+			{
+				type: "group",
+				heading: "Where your slips go",
+				items: [
+					{
+						name: " ",
+						id: "where",
+						searchable: false,
+						// Worked out each time the row is drawn: it depends on the daily note settings and on today's date.
+						render: (setting: Setting) => {
+							this.info = setting.infoEl.createDiv({ cls: "gj-settings-where" });
+							this.describe(this.info);
+						},
+					},
+					{
+						name: "Heading",
+						desc: "New entries go at the end of this section of today's daily note. If the note doesn't have it, it's added at the end.",
+						render: (setting: Setting) => {
+							setting.addText((t) =>
+								t
+									.setPlaceholder(DEFAULT_SETTINGS.heading)
+									.setValue(this.plugin.settings.heading)
+									.onChange(async (v) => {
+										this.plugin.settings.heading = v;
+										await this.plugin.saveSettings();
+										describe();
+									}),
+							);
+						},
+					},
+					{
+						name: "Tag",
+						desc: "Added to every entry. Anything tagged with it, or with a tag under it (like #journal/gratitude/family), is a slip in the jar.",
+						render: (setting: Setting) => {
+							setting.addText((t) =>
+								t
+									.setPlaceholder(DEFAULT_SETTINGS.tag)
+									.setValue(this.plugin.settings.tag)
+									.onChange(async (v) => {
+										this.plugin.settings.tag = v;
+										await this.plugin.saveSettings(true);
+										describe();
+									}),
+							);
+						},
+					},
+				],
+			},
+		];
 	}
 
 	private describe(el: HTMLElement): void {

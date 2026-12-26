@@ -64,7 +64,7 @@ Gratitude Jar writes entries exactly where [LifeHQ](https://lifehq.practicalpkm.
 
 **With BRAT:** in the BRAT plugin's settings, click **Add beta plugin**, paste in `https://github.com/bobbleheadjoe/gratitude-jar`, and click **Add plugin**.
 
-**By hand:** download `gratitude-jar-0.1.0.zip` from the [latest release](https://github.com/bobbleheadjoe/gratitude-jar/releases/latest), unzip it into your vault's `.obsidian/plugins/` folder, then turn on **Gratitude Jar** in Settings → Community plugins.
+**By hand:** download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/bobbleheadjoe/gratitude-jar/releases/latest) into a new folder in your vault at `.obsidian/plugins/gratitude-jar/`, then turn on **Gratitude Jar** in Settings → Community plugins.
 
 ## About
 
