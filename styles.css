@@ -83,7 +83,9 @@ body {
 .gj-stop-ground.gj-stop-half { stop-opacity: calc(var(--gj-ground) * 0.45); }
 .gj-stop-glass { stop-color: rgb(var(--gj-glass)); stop-opacity: var(--gj-glass-side); }
 .gj-stop-white { stop-color: #fff; stop-opacity: 1; }
-.gj-stop-none { stop-opacity: 0 !important; }
+.gj-stop-ground.gj-stop-none,
+.gj-stop-glass.gj-stop-none,
+.gj-stop-white.gj-stop-none { stop-opacity: 0; }
 
 /* Glass */
 .gj-glass-back { fill: rgba(var(--gj-glass), var(--gj-glass-fill)); }
@@ -193,8 +195,11 @@ body {
 .gj-view {
 	position: relative;
 	container: gj / size;
-	padding: 0 !important;
 	overflow: auto;
+}
+/* Outranks the padding Obsidian gives every pane. */
+.workspace-leaf-content .view-content.gj-view {
+	padding: 0;
 }
 .gj-stage {
 	display: grid;
@@ -389,8 +394,6 @@ body {
 	font-size: var(--font-text-size);
 	line-height: 1.5;
 }
-/* While its text is measured the box takes its natural height, whatever height it was given before. */
-.gj-add-input.gj-add-measuring { height: auto !important; }
 .gj-add-input.is-empty-nudge { animation: gj-nudge 0.35s; }
 @keyframes gj-nudge {
 	20%, 60% { transform: translateX(-5px); }
@@ -469,6 +472,6 @@ body {
 	.gj-slip-jar.is-shaking,
 	.gj-add-input.is-empty-nudge,
 	.gj-add-done.is-fresh {
-		animation: none !important;
+		animation: none;
 	}
 }
