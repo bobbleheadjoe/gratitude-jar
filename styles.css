@@ -266,7 +266,19 @@ body {
 		padding: 20px 24px;
 	}
 	.gj-jar-box { height: clamp(190px, calc(100cqh - 300px), 300px); }
-	.gj-panel { display: contents; }
+	/* The panel shares the stage's columns and rows, so the words sit beside the jar and the slip under both. */
+	.gj-jar-box { grid-column: 1; grid-row: 1; }
+	.gj-panel {
+		display: grid;
+		grid-template-columns: subgrid;
+		grid-template-rows: subgrid;
+		grid-column: 1 / -1;
+		grid-row: 1 / span 2;
+		align-items: center;
+		height: auto;
+		pointer-events: none;
+	}
+	.gj-panel > * { pointer-events: auto; }
 	.gj-intro { grid-column: 2; grid-row: 1; }
 	.gj-actions { margin: 16px 0 0; }
 	.gj-slot { grid-column: 1 / -1; grid-row: 2; min-height: 140px; padding: 4px 4px 8px; }
@@ -280,7 +292,17 @@ body {
 		align-content: start;
 		padding: 20px 18px 28px;
 	}
-	.gj-jar-box { height: 240px; grid-row: auto; }
+	.gj-jar-box { height: 240px; grid-column: auto; grid-row: auto; }
+	.gj-panel {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 14px;
+		grid-column: 1;
+		grid-row: auto;
+		width: 100%;
+		pointer-events: auto;
+	}
 	.gj-intro { grid-column: 1; grid-row: auto; text-align: center; }
 	.gj-actions { justify-content: center; }
 	.gj-slot { grid-column: 1; grid-row: auto; width: 100%; }
