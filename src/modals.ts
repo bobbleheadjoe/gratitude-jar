@@ -80,9 +80,9 @@ export class AddModal extends Modal {
 	private grow(): void {
 		const el = this.input;
 		// Measured at its natural height, not the height it was given last time.
-		el.style.height = "auto";
+		el.style.removeProperty("--gj-add-height");
 		const natural = el.scrollHeight;
-		el.style.height = `${Math.min(natural + 2, Math.round(window.innerHeight * 0.4))}px`;
+		el.setCssProps({ "--gj-add-height": `${Math.min(natural + 2, Math.round(window.innerHeight * 0.4))}px` });
 	}
 
 	private async save(keepOpen: boolean): Promise<void> {

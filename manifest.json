@@ -1,7 +1,7 @@
 {
 	"id": "gratitude-jar",
 	"name": "Gratitude Jar",
-	"version": "0.1.4",
+	"version": "0.1.5",
 	"minAppVersion": "1.13.0",
 	"description": "Drop what you're grateful for into today's daily note, watch the jar fill up, and shake it to pull out a moment to remember.",
 	"author": "Mike Schmitz",

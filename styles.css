@@ -385,6 +385,7 @@ body {
 .gj-add-input {
 	display: block;
 	width: 100%;
+	height: var(--gj-add-height, auto);
 	min-height: 88px;
 	box-sizing: border-box;
 	padding: 10px 12px;
